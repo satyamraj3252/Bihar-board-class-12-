@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b70">
+<meta name="description" content="Free Bihar Board Class 12 Science preparation app for 2027.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Bihar Board 12th Prep 2027</title>
+<style>
+:root{--navy:#123b70;--blue:#2463a6;--bg:#f3f6fb;--ink:#17243a;--muted:#64748b;--line:#e2e8f0;--white:#fff;--green:#15803d}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,#102f58,#2463a6);color:white;padding:22px 18px 26px;border-radius:0 0 24px 24px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:800;font-size:18px}.pill{font-size:12px;background:#ffffff24;padding:6px 10px;border-radius:99px}
+h1{font-size:26px;margin:22px 0 4px}header p{margin:0;color:#dbeafe;font-size:14px}
+main{max-width:850px;margin:auto;padding:16px 14px 90px}
+.count{background:white;border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:-3px;box-shadow:0 5px 18px #102f5810}
+.count strong{font-size:30px;color:var(--navy);display:block}.small{font-size:12px;color:var(--muted)}
+.section-title{font-size:18px;margin:22px 2px 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:14px;text-align:left;color:inherit;cursor:pointer;min-height:104px}
+.card:active,button:active{transform:scale(.99)}.emoji{font-size:24px}.card b{display:block;margin:7px 0 2px}.card span:last-child{font-size:12px;color:var(--muted)}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+button,.btn{border:0;border-radius:12px;background:var(--navy);color:white;padding:11px 14px;font-weight:650;cursor:pointer}
+button.secondary{background:#eaf1fa;color:var(--navy)}button:disabled{opacity:.5}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;gap:8px;padding:9px;z-index:5}
+nav button{background:transparent;color:var(--muted);padding:8px 12px;font-size:12px;flex:1;max-width:150px}
+nav button.active{background:#eaf1fa;color:var(--navy)}
+.hidden{display:none!important}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.subject-tag{display:inline-block;background:#eaf1fa;color:var(--navy);border-radius:99px;padding:5px 9px;font-size:12px;margin:3px}
+input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:white;margin:6px 0 12px}
+.option{display:block;width:100%;text-align:left;background:#f7f9fc;color:var(--ink);border:1px solid var(--line);margin:8px 0}
+.option.correct{border-color:#16a34a;background:#f0fdf4}.option.wrong{border-color:#dc2626;background:#fef2f2}
+.progress{height:9px;background:#e8eef6;border-radius:99px;overflow:hidden}.progress>i{display:block;height:100%;background:#2563a6;width:0}
+footer{text-align:center;color:var(--muted);font-size:12px;margin:28px 0 12px}
+a{color:var(--blue)}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}h1{font-size:32px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="brand">🎓 Bihar Board 12th Prep</div><span class="pill">2027 · FREE</span></div>
+ <h1>Your Class 12 Science Study Hub</h1>
+ <p>PCM + PCB · Learn, practise and track your preparation</p>
+</header>
+<main>
+ <section id="home">
+  <div class="count"><div class="row"><div><div class="small">TARGET EXAM DATE</div><strong id="days">—</strong><div class="small" id="date-label">First listed theory paper: 1 February 2027 · Subject dates vary</div></div><div style="font-size:38px">📅</div></div></div>
+  <div class="panel"><div class="row"><div><b>📘 Complete Study Library</b><div class="small">English notes, MCQs and subjective answers for all four Science subjects</div></div><a class="btn" href="study-library.html" style="text-decoration:none;white-space:nowrap">Open</a></div></div>
+  <h2 class="section-title">Choose your subject</h2>
+  <div class="grid" id="subject-grid"></div>
+  <h2 class="section-title">Quick practice</h2>
+  <div class="grid">
+   <button class="card" onclick="startQuiz('Physics')"><span class="emoji">⚡</span><b>Physics MCQ</b><span>Try a sample quiz</span></button>
+   <button class="card" onclick="startQuiz('Chemistry')"><span class="emoji">🧪</span><b>Chemistry MCQ</b><span>Try a sample quiz</span></button>
+   <button class="card" onclick="startQuiz('Mathematics')"><span class="emoji">📐</span><b>Maths MCQ</b><span>Try a sample quiz</span></button>
+   <button class="card" onclick="startQuiz('Biology')"><span class="emoji">🧬</span><b>Biology MCQ</b><span>Try a sample quiz</span></button>
+  </div>
+  <h2 class="section-title">Your progress</h2>
+  <div class="panel"><div class="row"><b>Questions answered</b><b id="answered">0</b></div><div class="progress" style="margin:10px 0"><i id="progress-bar"></i></div><div class="small">Your progress is saved on this device.</div></div>
+ </section>
+ <section id="subjects" class="hidden">
+  <h2 class="section-title">Study material</h2>
+  <p class="small">Choose a subject to see its chapters and add your own notes/resources.</p>
+  <label for="subject-select">Subject</label><select id="subject-select" onchange="renderChapters()"></select>
+  <div id="chapter-list"></div>
+ </section>
+ <section id="quiz" class="hidden">
+  <h2 class="section-title" id="quiz-title">Practice quiz</h2>
+  <div class="panel" id="quiz-area"></div>
+ </section>
+ <section id="progress" class="hidden">
+  <h2 class="section-title">My preparation</h2>
+  <div class="panel"><div class="row"><b>Total questions answered</b><b id="total-answered">0</b></div><div class="row" style="margin-top:12px"><b>Correct answers</b><b id="total-correct">0</b></div><div class="row" style="margin-top:12px"><b>Accuracy</b><b id="accuracy">0%</b></div></div>
+  <div class="panel"><b>Study tip</b><p class="small">Set a realistic daily target. Revise concepts, solve textbook questions and practise previous-year papers. Check the latest syllabus and exam notices on the official BSEB website.</p></div>
+ </section>
+ <section id="about" class="hidden">
+  <h2 class="section-title">About this app</h2>
+  <div class="panel"><b>Bihar Board 12th Prep 2027</b><p>A free, student-friendly preparation companion for Class 12 Science (PCM + PCB), with Hindi and English subject sections.</p><p class="small">This starter version includes sample MCQs and chapter placeholders. It is not an official Bihar School Examination Board app. Verify the 2027 syllabus, exam date, model papers and notices using official BSEB publications.</p><p><a href="https://biharboardonline.bihar.gov.in/" target="_blank" rel="noopener">BSEB official website ↗</a></p></div>
+ </section>
+ <footer>Made for learning · Free for students · Version 1.0</footer>
+</main>
+<nav>
+ <button class="active" data-page="home" onclick="showPage('home',this)">🏠 Home</button>
+ <button data-page="subjects" onclick="showPage('subjects',this)">📚 Subjects</button>
+ <button data-page="progress" onclick="showPage('progress',this)">📊 Progress</button>
+ <button data-page="about" onclick="showPage('about',this)">ℹ️ About</button>
+</nav>
+<script>
+const subjects=[
+ {name:"Physics",icon:"⚡",desc:"Concepts, numericals and MCQs",chapters:["Electric Charges and Fields","Electrostatic Potential and Capacitance","Current Electricity","Moving Charges and Magnetism","Magnetism and Matter","Electromagnetic Induction","Alternating Current","Electromagnetic Waves","Ray Optics and Optical Instruments","Wave Optics","Dual Nature of Radiation and Matter","Atoms","Nuclei","Semiconductor Electronics"]},
+ {name:"Chemistry",icon:"🧪",desc:"Physical, organic and inorganic",chapters:["Solutions","Electrochemistry","Chemical Kinetics","d- and f-Block Elements","Coordination Compounds","Haloalkanes and Haloarenes","Alcohols, Phenols and Ethers","Aldehydes, Ketones and Carboxylic Acids","Amines","Biomolecules"]},
+ {name:"Mathematics",icon:"📐",desc:"Formulas, examples and practice",chapters:["Relations and Functions","Inverse Trigonometric Functions","Matrices","Determinants","Continuity and Differentiability","Applications of Derivatives","Integrals","Applications of Integrals","Differential Equations","Vector Algebra","Three Dimensional Geometry","Linear Programming","Probability"]},
+ {name:"Biology",icon:"🧬",desc:"Botany, zoology and diagrams",chapters:["Sexual Reproduction in Flowering Plants","Human Reproduction","Reproductive Health","Principles of Inheritance and Variation","Molecular Basis of Inheritance","Evolution","Human Health and Disease","Microbes in Human Welfare","Biotechnology: Principles and Processes","Biotechnology and its Applications","Organisms and Populations","Ecosystem","Biodiversity and Conservation"]},
+ {name:"English",icon:"📖",desc:"Reading, writing and grammar",chapters:["Reading Comprehension","Writing Skills","Grammar","Prescribed Prose","Prescribed Poetry"]},
+ {name:"Hindi",icon:"✍️",desc:"गद्य, पद्य, व्याकरण और लेखन",chapters:["गद्य खंड","पद्य खंड","व्याकरण","रचनात्मक लेखन","अपठित बोध"]}
+];
+const bank={
+ Physics:[["The SI unit of electric charge is:","Coulomb","Ampere","Volt","Ohm",0],["Which quantity is measured in farad?","Resistance","Capacitance","Current","Power",1]],
+ Chemistry:[["The pH of a neutral aqueous solution at 25°C is:","0","5","7","14",2],["The oxidation state of oxygen in most compounds is:","+2","-2","+1","0",1]],
+ Mathematics:[["The derivative of x² with respect to x is:","x","2x","x²","2",1],["The value of sin 90° is:","0","1/2","1","√3/2",2]],
+ Biology:[["The basic unit of heredity is:","Cell","Tissue","Gene","Organ",2],["Photosynthesis mainly occurs in:","Mitochondria","Chloroplast","Nucleus","Ribosome",1]]
+};
+let stats=JSON.parse(localStorage.getItem("bb12stats")||'{"answered":0,"correct":0}');
+let current=[],qIndex=0,score=0,locked=false;
+function save(){localStorage.setItem("bb12stats",JSON.stringify(stats));updateStats()}
+function updateStats(){document.getElementById("answered").textContent=stats.answered;document.getElementById("total-answered").textContent=stats.answered;document.getElementById("total-correct").textContent=stats.correct;document.getElementById("accuracy").textContent=stats.answered?Math.round(stats.correct/stats.answered*100)+"%":"0%";document.getElementById("progress-bar").style.width=Math.min(100,stats.answered/50*100)+"%"}
+function showPage(id,btn){document.querySelectorAll("main>section").forEach(s=>s.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));if(btn)btn.classList.add("active");if(id==="subjects")renderChapters();if(id==="progress")updateStats()}
+function subjectCards(){document.getElementById("subject-grid").innerHTML=subjects.map(s=>`<button class="card" onclick="openSubject('${s.name}')"><span class="emoji">${s.icon}</span><b>${s.name}</b><span>${s.desc}</span></button>`).join("");document.getElementById("subject-select").innerHTML=subjects.map(s=>`<option>${s.name}</option>`).join("")}
+function openSubject(name){document.getElementById("subject-select").value=name;showPage("subjects",document.querySelector('[data-page="subjects"]'))}
+function renderChapters(){let s=subjects.find(x=>x.name===document.getElementById("subject-select").value);document.getElementById("chapter-list").innerHTML=s.chapters.map((c,i)=>`<div class="panel"><div class="row"><b>${i+1}. ${c}</b><span class="subject-tag">Chapter</span></div><p class="small">Add your class notes or teacher-provided PDF link for this chapter.</p><button class="secondary" onclick="addNote('${s.name}','${c.replace(/'/g,"\\'")}')">＋ Add note / resource link</button><div id="note-${s.name}-${i}"></div></div>`).join("")}
+function addNote(sub,chapter){let val=prompt("Paste your notes or a trusted PDF/resource link:");if(!val)return;let key="note:"+sub+":"+chapter;localStorage.setItem(key,val);alert("Saved on this device.");}
+function startQuiz(sub){current=bank[sub]||[];qIndex=0;score=0;document.getElementById("quiz-title").textContent=sub+" · Sample MCQ Quiz";showPage("quiz",document.querySelector('[data-page="subjects"]'));renderQuestion()}
+function renderQuestion(){locked=false;let area=document.getElementById("quiz-area");if(qIndex>=current.length){area.innerHTML=`<h3>Quiz completed!</h3><p>Your score: <b>${score} / ${current.length}</b></p><button onclick="startQuiz('${document.getElementById("quiz-title").textContent.split(' ·')[0]}')">Try again</button>`;return}
+let q=current[qIndex];area.innerHTML=`<div class="small">Question ${qIndex+1} of ${current.length}</div><h3>${q[0]}</h3>${q.slice(1,5).map((o,i)=>`<button class="option" onclick="answer(${i},this)">${String.fromCharCode(65+i)}. ${o}</button>`).join("")}<p class="small" id="feedback"></p><div class="row"><span class="small">Score: ${score}</span><button id="next" disabled onclick="qIndex++;renderQuestion()">Next</button></div>`}
+function answer(i,btn){if(locked)return;locked=true;let q=current[qIndex],opts=document.querySelectorAll(".option");opts[q[5]].classList.add("correct");stats.answered++;if(i===q[5]){score++;stats.correct++;document.getElementById("feedback").textContent="Correct!";}else{btn.classList.add("wrong");document.getElementById("feedback").textContent="Not quite. Review the highlighted correct answer."; }save();document.getElementById("next").disabled=false}
+function countdown(){let target=new Date("2027-02-01T00:00:00+05:30"),now=new Date(),days=Math.max(0,Math.ceil((target-now)/86400000));document.getElementById("days").textContent=days+" days left"}
+subjectCards();countdown();updateStats();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body></html>
